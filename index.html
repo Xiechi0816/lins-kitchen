@@ -294,6 +294,27 @@ a { color: inherit; }
 .card-tags { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 12px; }
 .card-tags[hidden] { display: none; }
 .card-tags span { padding: 2px 9px; border-radius: 99px; background: rgba(36, 28, 23, .055); color: var(--ink-2); font-size: 11.5px; font-weight: 600; }
+.card-tags span.hl { display: inline-flex; align-items: center; gap: 4px; padding: 4px 12px 4px 9px; background: var(--chili); color: #fff; font-size: 14px; font-weight: 800; letter-spacing: .02em; box-shadow: 0 4px 12px -4px rgba(166, 53, 34, .65); }
+.card-tags span.hl .ico { width: 14px; height: 14px; fill: currentColor; stroke: none; }
+@media (max-width: 819px) { .card-tags span.hl { font-size: 13.5px; padding: 3px 11px 3px 8px; } }
+.incl { display: flex; align-items: center; gap: 10px; margin: 4px 0 14px; padding: 12px 14px; border-radius: 14px; background: var(--chili); color: #fff; box-shadow: 0 8px 20px -10px rgba(166, 53, 34, .7); }
+.incl[hidden] { display: none; }
+.incl .ico { flex: none; width: 26px; height: 26px; fill: currentColor; stroke: none; }
+.incl b { display: block; font-size: 18px; font-weight: 900; line-height: 1.25; }
+.incl small { display: block; margin-top: 2px; font-size: 13px; font-weight: 600; opacity: .92; }
+.opt-note { margin: 10px 0 0; padding: 9px 12px; border-radius: 10px; background: #fff3d6; color: #6b4a12; font-size: 13.5px; font-weight: 600; line-height: 1.55; }
+.opt-step { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 12px 10px 16px; border-radius: 14px; border: 2px solid var(--chili); background: var(--chili-soft); }
+.opt-step .lbl { font-weight: 800; font-size: 15px; color: var(--chili-2); }
+.opt-step .lbl em { font-style: normal; margin-left: 4px; }
+.opt-step .mini-step { background: #fff; }
+.opt-step .mini-step button { width: 36px; height: 36px; }
+.opt-step .mini-step button[disabled] { opacity: .35; }
+.opt-step .mini-step span { min-width: 28px; font-size: 17px; }
+.fish-line { display: inline-flex; align-items: center; gap: 4px; margin-top: 5px; padding: 2px 10px 2px 7px; border-radius: 99px; background: var(--chili); color: #fff; font-size: 12.5px; font-weight: 800; }
+.fish-line .ico { width: 12px; height: 12px; fill: currentColor; stroke: none; }
+.fish-total { display: flex; align-items: center; gap: 8px; margin: 0 0 14px; padding: 10px 14px; border-radius: 12px; background: var(--chili-soft); color: var(--chili-2); font-weight: 800; font-size: 14.5px; }
+.fish-total[hidden] { display: none; }
+.fish-total .ico { width: 18px; height: 18px; fill: currentColor; stroke: none; }
 
 .card-foot { margin-top: auto; padding-top: 10px; border-top: 1px dashed rgba(36, 28, 23, .1); display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 .card-price { font-family: var(--num); font-weight: 900; font-size: 21px; color: var(--ink); font-variant-numeric: tabular-nums; white-space: nowrap; }
@@ -643,6 +664,7 @@ html.is-embed .view-toggle { display: none; }
     <symbol id="i-phone" viewBox="0 0 24 24"><rect x="7" y="3" width="10" height="18" rx="2.5"/><path d="M11 18h2"/></symbol>
     <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></symbol>
     <symbol id="i-send" viewBox="0 0 24 24"><path d="M4 12l16-8-6 16-2.5-6.5z"/><path d="M11.5 13.5L20 4"/></symbol>
+    <symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 3.5c3.2 4.1 5.5 7.4 5.5 10.2a5.5 5.5 0 0 1-11 0c0-2.8 2.3-6.1 5.5-10.2z"/></symbol>
     <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
     <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></symbol>
     <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
@@ -805,6 +827,7 @@ html.is-embed .view-toggle { display: none; }
             <div class="panel-scroll" id="panelScroll">
               <div id="cartList"></div>
               <div class="total-row"><span data-i18n="total"></span><b id="cartTotal">NT$ 0</b></div>
+              <div class="fish-total" id="fishTotal" hidden><svg class="ico"><use href="#i-drop"/></svg><span></span></div>
               <form id="orderForm" novalidate onsubmit="return false">
                 <p class="form-sec-title"><svg class="ico"><use href="#i-cal"/></svg><span data-i18n="form_title"></span></p>
                 <div class="row-2">
@@ -911,6 +934,7 @@ html.is-embed .view-toggle { display: none; }
       <div class="sheet-scroll">
         <h2 id="sheetTitle"></h2>
         <div class="vi" id="sheetVi"></div>
+        <div class="incl" id="sheetIncl" hidden><svg class="ico"><use href="#i-drop"/></svg><div><b></b><small></small></div></div>
         <p class="desc" id="sheetDesc"></p>
         <div id="sheetOpts"></div>
       </div>
@@ -960,9 +984,7 @@ const SPICE = {
   defaultId: "no_spicy",
   options: [
     { id: "no_spicy", zh: "不辣", vi: "Không cay", i18n: { "zh-TW": "不辣", en: "Not spicy", ja: "辛くない", vi: "Không cay" } },
-    { id: "mild", zh: "微辣", vi: "Ít cay", i18n: { "zh-TW": "微辣", en: "Mild", ja: "ピリ辛", vi: "Ít cay" } },
-    { id: "medium", zh: "中辣", vi: "Cay vừa", i18n: { "zh-TW": "中辣", en: "Medium", ja: "中辛", vi: "Cay vừa" } },
-    { id: "hot", zh: "大辣", vi: "Rất cay", i18n: { "zh-TW": "大辣", en: "Extra hot", ja: "大辛", vi: "Rất cay" } }
+    { id: "mild", zh: "微辣", vi: "Ít cay", i18n: { "zh-TW": "微辣", en: "Mild", ja: "ピリ辛", vi: "Ít cay" } }
   ]
 };
 
@@ -983,12 +1005,17 @@ const CUSTOM_GROUPS = {
       { id: "add_egg", price: 15, zh: "加荷包蛋", vi: "Thêm trứng", i18n: { "zh-TW": "加荷包蛋", en: "Fried egg", ja: "目玉焼き追加", vi: "Thêm trứng" } }
     ]
   },
-  food_cold: {
+  food_fish: {
     singles: [SPICE],
     multis: [OPT.no_cilantro, OPT.no_peanut, OPT.sauce_side],
     addons: [
-      { id: "add_fishsauce", price: 10, zh: "加特製辣魚露", vi: "Thêm nước mắm ớt", i18n: { "zh-TW": "加特製辣魚露", en: "Extra chili fish sauce", ja: "特製ピリ辛ヌクマム追加", vi: "Thêm nước mắm ớt" } }
+      { id: "add_fishsauce", price: 5, multi: true, max: 10, zh: "加一碟魚露", vi: "Thêm 1 chén nước mắm", i18n: { "zh-TW": "加一碟魚露", en: "Extra dish of fish sauce", ja: "ヌクマム1皿追加", vi: "Thêm 1 chén nước mắm" } }
     ]
+  },
+  food_cold: {
+    singles: [SPICE],
+    multis: [OPT.no_cilantro, OPT.no_peanut, OPT.sauce_side],
+    addons: []
   },
   plain: { singles: [], multis: [], addons: [] },
   drink: {
@@ -1027,39 +1054,39 @@ const CUSTOM_GROUPS = {
    ========================================================= */
 const MENU = [
   {
-    id: "pork_bun", cat: "main", price: 120, group: "food_cold", img: "pork_bun.jpg", signature: true, topPick: true,
+    id: "pork_bun", cat: "main", price: 120, group: "food_fish", img: "pork_bun.jpg", signature: true, topPick: true,
     zh: "豬肉米線", vi: "Bún Thịt Heo",
-    tags: ["tag_spice", "tag_fishsauce"],
+    tags: ["tag_fishsauce", "tag_spice"],
     names: { "zh-TW": "豬肉米線", en: "Grilled Pork Vermicelli", ja: "豚肉のブン", vi: "Bún Thịt Heo" },
     desc: {
-      "zh-TW": "店內人氣首選。秘醬現炒豬肉片鋪在冰涼米線上，配豆芽、生菜、黃瓜、小番茄與花生，淋上酸甜魚露。",
-      en: "Our most-ordered bowl. Wok-tossed marinated pork over chilled rice noodles with bean sprouts, lettuce, cucumber, tomato, peanuts and sweet-tangy fish sauce.",
-      ja: "一番人気。特製ダレで炒めた豚肉を冷たい米麺にのせ、もやし・レタス・胡瓜・トマト・ピーナッツと甘酸っぱいヌクマムで。",
-      vi: "Món được gọi nhiều nhất. Thịt heo xào sốt đặt trên bún mát, kèm giá, xà lách, dưa leo, cà chua, đậu phộng và nước mắm chua ngọt."
+      "zh-TW": "店內人氣首選。秘醬現炒豬肉片鋪在冰涼米線上，配豆芽、生菜、黃瓜、小番茄與花生，淋上酸甜魚露，另附魚露一碟。",
+      en: "Our most-ordered bowl. Wok-tossed marinated pork over chilled rice noodles with bean sprouts, lettuce, cucumber, tomato, peanuts and sweet-tangy fish sauce, plus a dish of fish sauce on the side.",
+      ja: "一番人気。特製ダレで炒めた豚肉を冷たい米麺にのせ、もやし・レタス・胡瓜・トマト・ピーナッツと甘酸っぱいヌクマムで。ヌクマム1皿付き。",
+      vi: "Món được gọi nhiều nhất. Thịt heo xào sốt đặt trên bún mát, kèm giá, xà lách, dưa leo, cà chua, đậu phộng và nước mắm chua ngọt, kèm 1 chén nước mắm."
     }
   },
   {
-    id: "chicken_bun", cat: "main", price: 120, group: "food_cold", img: "chicken_bun.jpg", signature: true,
+    id: "chicken_bun", cat: "main", price: 130, group: "food_fish", img: "chicken_bun.jpg", signature: true,
     zh: "雞肉米線", vi: "Bún Gà",
-    tags: ["tag_spice", "tag_refreshing"],
+    tags: ["tag_fishsauce", "tag_spice", "tag_refreshing"],
     names: { "zh-TW": "雞肉米線", en: "Shredded Chicken Vermicelli", ja: "鶏肉のブン", vi: "Bún Gà" },
     desc: {
-      "zh-TW": "手撕嫩雞配冰涼米線、九層塔、黃瓜與小番茄，撒上香脆花生和辣椒，清爽飽足不油膩。",
-      en: "Hand-pulled chicken over chilled rice noodles with Thai basil, cucumber, tomato, peanuts and fresh chili.",
-      ja: "手で裂いた鶏肉と冷たい米麺に、バジル・胡瓜・トマト・ピーナッツ・唐辛子を添えて。",
-      vi: "Gà xé trên bún mát, kèm húng quế, dưa leo, cà chua, đậu phộng và ớt tươi."
+      "zh-TW": "手撕嫩雞配冰涼米線、九層塔、黃瓜與小番茄，撒上香脆花生和辣椒，清爽飽足不油膩，附魚露一碟。",
+      en: "Hand-pulled chicken over chilled rice noodles with Thai basil, cucumber, tomato, peanuts and fresh chili, with a dish of fish sauce on the side.",
+      ja: "手で裂いた鶏肉と冷たい米麺に、バジル・胡瓜・トマト・ピーナッツ・唐辛子を添えて。ヌクマム1皿付き。",
+      vi: "Gà xé trên bún mát, kèm húng quế, dưa leo, cà chua, đậu phộng và ớt tươi, kèm 1 chén nước mắm."
     }
   },
   {
-    id: "papaya_salad", cat: "main", price: 120, group: "food_cold", img: "papaya_salad.jpg", signature: true,
+    id: "papaya_salad", cat: "main", price: 120, group: "food_fish", img: "papaya_salad.jpg", signature: true,
     zh: "涼拌青木瓜", vi: "Gỏi Đu Đủ",
-    tags: ["tag_spice", "tag_shrimp_pork"],
+    tags: ["tag_fishsauce", "tag_spice", "tag_shrimp_pork"],
     names: { "zh-TW": "涼拌青木瓜", en: "Green Papaya Salad", ja: "青パパイヤのサラダ", vi: "Gỏi Đu Đủ" },
     desc: {
-      "zh-TW": "現刨青木瓜絲與紅蘿蔔，鋪上豬肉片和鮮蝦，撒花生、九層塔，淋上鮮榨金桔魚露。",
-      en: "Fresh-shredded green papaya and carrot topped with pork, shrimp, peanuts and Thai basil in kumquat fish sauce.",
-      ja: "削りたての青パパイヤと人参に豚肉と海老をのせ、ピーナッツとバジル、金柑ヌクマムで。",
-      vi: "Đu đủ xanh và cà rốt bào tươi, thêm thịt heo, tôm, đậu phộng, húng quế và nước mắm tắc."
+      "zh-TW": "現刨青木瓜絲與紅蘿蔔，鋪上豬肉片和鮮蝦，撒花生、九層塔，淋上鮮榨金桔魚露，另附魚露一碟。",
+      en: "Fresh-shredded green papaya and carrot topped with pork, shrimp, peanuts and Thai basil in kumquat fish sauce, plus a dish of fish sauce on the side.",
+      ja: "削りたての青パパイヤと人参に豚肉と海老をのせ、ピーナッツとバジル、金柑ヌクマムで。ヌクマム1皿付き。",
+      vi: "Đu đủ xanh và cà rốt bào tươi, thêm thịt heo, tôm, đậu phộng, húng quế và nước mắm tắc, kèm 1 chén nước mắm."
     }
   },
   {
@@ -1132,15 +1159,15 @@ const MENU = [
     }
   },
   {
-    id: "spring_roll", cat: "side", price: 100, group: "food_cold", img: "spring_roll.jpg",
+    id: "spring_roll", cat: "side", price: 100, group: "food_fish", img: "spring_roll.jpg",
     zh: "越南生春捲", vi: "Gỏi Cuốn",
-    tags: ["tag_shrimp_pork", "tag_fishsauce"],
+    tags: ["tag_fishsauce", "tag_shrimp_pork"],
     names: { "zh-TW": "越南生春捲", en: "Fresh Spring Rolls", ja: "生春巻き", vi: "Gỏi Cuốn" },
     desc: {
-      "zh-TW": "Q 軟半透明米紙捲入鮮蝦、豬肉、脆口生菜與米線，附自家調製沾醬。",
-      en: "Rice paper rolled with shrimp, pork, crisp lettuce and noodles, served with house dipping sauce.",
-      ja: "ライスペーパーで海老・豚肉・レタス・米麺を巻いた生春巻き。自家製タレ付き。",
-      vi: "Bánh tráng cuốn tôm, thịt, xà lách và bún, kèm nước chấm nhà làm."
+      "zh-TW": "Q 軟半透明米紙捲入鮮蝦、豬肉、脆口生菜與米線，附魚露一碟。",
+      en: "Rice paper rolled with shrimp, pork, crisp lettuce and noodles, served with a dish of fish sauce.",
+      ja: "ライスペーパーで海老・豚肉・レタス・米麺を巻いた生春巻き。ヌクマム1皿付き。",
+      vi: "Bánh tráng cuốn tôm, thịt, xà lách và bún, kèm 1 chén nước mắm."
     }
   },
   {
@@ -1234,7 +1261,7 @@ const I18N = {
     badge_photo_soon: "示意插畫",
     in_cart_badge: "已選 {n}",
     tag_spice: "可調辣度",
-    tag_fishsauce: "附特製魚露",
+    tag_fishsauce: "附魚露一碟",
     tag_refreshing: "清爽開胃",
     tag_shrimp_pork: "鮮蝦＋豬肉",
     tag_wok: "大火快炒",
@@ -1271,7 +1298,13 @@ const I18N = {
     label_note: "訂單備註（選填）",
     ph_name: "例：陳小姐",
     ph_phone: "0912-345-678",
-    ph_note: "例：不用餐具、袋子分開裝",
+    ph_note: "例：豬肉米線要更辣（加辣椒）、不用餐具",
+    fish_banner: "每份附魚露一碟",
+    fish_more: "想多要魚露？下方可以加購，每碟 +$5，可加多碟",
+    fish_step: "加購魚露（每碟）",
+    fish_cart: "魚露共 {n} 碟",
+    fish_total: "這張訂單魚露共 {n} 碟（含每份附的一碟）",
+    spice_hint: "辣度只有不辣、微辣。想要更辣？請在下方「訂單備註」寫「加辣椒」，我們會另外附幾根辣椒在旁邊。",
     cutoff_open: "今日 {cutoff} 前下單可當日取餐（距離截單還有 {h} 小時 {m} 分）",
     cutoff_closed: "今日當日取餐已截止，最快可預約：{date}（{day}）",
     err_lead_date: "此日期已無法接單：每日 {cutoff} 前可訂當日，逾時最快可訂隔日。",
@@ -1362,7 +1395,7 @@ const I18N = {
     badge_photo_soon: "Illustration",
     in_cart_badge: "{n} in bag",
     tag_spice: "Spice options",
-    tag_fishsauce: "House fish sauce",
+    tag_fishsauce: "Fish sauce on the side",
     tag_refreshing: "Bright & crisp",
     tag_shrimp_pork: "Shrimp & pork",
     tag_wok: "Wok-fried",
@@ -1399,7 +1432,13 @@ const I18N = {
     label_note: "Order notes (optional)",
     ph_name: "e.g. Alex Chen",
     ph_phone: "0912-345-678",
-    ph_note: "e.g. no cutlery, pack separately",
+    ph_note: "e.g. extra chili for the pork noodles, no cutlery",
+    fish_banner: "Comes with 1 dish of fish sauce",
+    fish_more: "Want more? Add extra dishes below, +$5 each",
+    fish_step: "Extra fish sauce (per dish)",
+    fish_cart: "Fish sauce: {n} dish(es)",
+    fish_total: "Fish sauce for this order: {n} dish(es) (incl. 1 per serving)",
+    spice_hint: "Spice levels: not spicy or mild. Want it hotter? Write \"extra chili\" in the order notes and we'll add a few chilies on the side.",
     cutoff_open: "Order before {cutoff} today for same-day pickup ({h}h {m}m remaining)",
     cutoff_closed: "Same-day pickup has closed. Earliest available: {date} ({day})",
     err_lead_date: "Unavailable date: order before {cutoff} for same-day pickup, otherwise from tomorrow.",
@@ -1490,7 +1529,7 @@ const I18N = {
     badge_photo_soon: "イラスト",
     in_cart_badge: "{n}点選択中",
     tag_spice: "辛さ選べる",
-    tag_fishsauce: "特製ヌクマム",
+    tag_fishsauce: "ヌクマム1皿付き",
     tag_refreshing: "さっぱり爽快",
     tag_shrimp_pork: "海老＆豚肉",
     tag_wok: "強火炒め",
@@ -1527,7 +1566,13 @@ const I18N = {
     label_note: "備考（任意）",
     ph_name: "例：山田",
     ph_phone: "0912-345-678",
-    ph_note: "例：お箸不要、小分け希望",
+    ph_note: "例：豚肉ブンに唐辛子追加、お箸不要",
+    fish_banner: "1人前にヌクマム1皿付き",
+    fish_more: "追加は下でどうぞ。1皿 +$5、何皿でも追加できます",
+    fish_step: "ヌクマム追加（1皿）",
+    fish_cart: "ヌクマム 計{n}皿",
+    fish_total: "このご注文のヌクマム 計{n}皿（各1皿付きを含む）",
+    spice_hint: "辛さは「辛くない」「ピリ辛」の2種類です。もっと辛くしたい方は、注文の備考に「唐辛子追加」とご記入ください。唐辛子を数本別添えします。",
     cutoff_open: "本日{cutoff}までのご注文で当日受取可能（締切まであと{h}時間{m}分）",
     cutoff_closed: "本日の当日受取は終了しました。最短受取日：{date}（{day}）",
     err_lead_date: "選択された日は受付できません。{cutoff}までは当日、以降は翌日以降となります。",
@@ -1618,7 +1663,7 @@ const I18N = {
     badge_photo_soon: "Minh họa",
     in_cart_badge: "Đã chọn {n}",
     tag_spice: "Chọn độ cay",
-    tag_fishsauce: "Nước mắm nhà làm",
+    tag_fishsauce: "Kèm 1 chén nước mắm",
     tag_refreshing: "Thanh mát",
     tag_shrimp_pork: "Tôm & thịt",
     tag_wok: "Chiên lửa lớn",
@@ -1655,7 +1700,13 @@ const I18N = {
     label_note: "Ghi chú (tùy chọn)",
     ph_name: "VD: Chị Lan",
     ph_phone: "0912-345-678",
-    ph_note: "VD: không lấy đũa muỗng, để riêng",
+    ph_note: "VD: bún thịt heo thêm ớt, không lấy đũa",
+    fish_banner: "Mỗi phần kèm 1 chén nước mắm",
+    fish_more: "Muốn thêm? Thêm bên dưới, mỗi chén +$5, thêm bao nhiêu cũng được",
+    fish_step: "Thêm nước mắm (mỗi chén)",
+    fish_cart: "Nước mắm: {n} chén",
+    fish_total: "Đơn này có tổng {n} chén nước mắm (đã gồm 1 chén mỗi phần)",
+    spice_hint: "Chỉ có không cay và ít cay. Muốn cay hơn? Ghi \"thêm ớt\" trong phần ghi chú đơn, quán sẽ để riêng vài trái ớt.",
     cutoff_open: "Đặt trước {cutoff} hôm nay để lấy trong ngày (còn {h} giờ {m} phút)",
     cutoff_closed: "Đã qua giờ đặt lấy hôm nay. Sớm nhất: {date} ({day})",
     err_lead_date: "Ngày này không còn nhận đơn: đặt trước {cutoff} lấy trong ngày, sau đó từ ngày mai.",
@@ -1787,9 +1838,15 @@ function selLabels(d, sel, mode) {
   g.singles.forEach((s) => { const o = s.options.find((x) => x.id === sel.singles[s.key]); if (o) opts.push(pick(o)); });
   sel.multis.forEach((id) => { const o = g.multis.find((x) => x.id === id); if (o) opts.push(pick(o)); });
   const adds = [];
-  sel.addons.forEach((id) => { const o = g.addons.find((x) => x.id === id); if (o) adds.push(`${pick(o)} +$${o.price}`); });
+  g.addons.forEach((o) => {
+    const n = sel.addons.filter((id) => id === o.id).length;
+    if (n) adds.push(n > 1 ? `${pick(o)}×${n} +$${o.price * n}` : `${pick(o)} +$${o.price}`);
+  });
   return { opts, adds };
 }
+const hasFish = (d) => (d.tags || []).includes("tag_fishsauce");
+const fishPer = (d, sel) => (hasFish(d) ? 1 : 0) + sel.addons.filter((id) => id === "add_fishsauce").length;
+const fishTotal = () => cart.reduce((a, c) => a + fishPer(byId(c.id), c.sel) * c.qty, 0);
 function variantLabel(d, sel, mode) {
   if (!d.variant) return "";
   const o = d.variant.options.find((x) => x.id === sel.singles[d.variant.key]);
@@ -1830,6 +1887,12 @@ let cart = [];
 try {
   const raw = JSON.parse(store.get("lins_cart_v5", "[]"));
   if (Array.isArray(raw)) cart = raw.filter((c) => byId(c.id) && !byId(c.id).comingSoon && c.qty > 0 && c.sel);
+  cart.forEach((c) => {
+    const g = groupOf(byId(c.id));
+    g.singles.forEach((sg) => { if (!sg.options.some((o) => o.id === c.sel.singles[sg.key])) c.sel.singles[sg.key] = sg.defaultId; });
+    c.sel.addons = (c.sel.addons || []).filter((id) => g.addons.some((o) => o.id === id));
+    c.key = cartKey(c.id, c.sel);
+  });
 } catch (_) {}
 const saveCart = () => store.set("lins_cart_v5", JSON.stringify(cart));
 const cartKey = (id, sel) => JSON.stringify([id, sel.singles, [...sel.multis].sort(), [...sel.addons].sort()]);
@@ -2470,7 +2533,7 @@ function updateCardsText() {
     else { badge.hidden = true; badge.textContent = ""; }
 
     const tagsEl = $(".card-tags", c);
-    tagsEl.innerHTML = (d.tags || []).map((tk) => `<span>${esc(t(tk))}</span>`).join("");
+    tagsEl.innerHTML = (d.tags || []).map((tk) => (tk === "tag_fishsauce" ? `<span class="hl"><svg class="ico"><use href="#i-drop"/></svg>${esc(t(tk))}</span>` : `<span>${esc(t(tk))}</span>`)).join("");
     tagsEl.hidden = !(d.tags && d.tags.length);
 
     $(".card-price", c).innerHTML = priceHtml(d);
@@ -2535,6 +2598,9 @@ function renderSheet() {
   $("#sheetTitle").textContent = nameOf(d);
   $("#sheetVi").textContent = nameOf(d) === d.vi ? "" : d.vi;
   $("#sheetDesc").textContent = descOf(d);
+  const incl = (d.tags || []).includes("tag_fishsauce");
+  $("#sheetIncl").hidden = !incl;
+  if (incl) { $("#sheetIncl b").textContent = t("fish_banner"); $("#sheetIncl small").textContent = t("fish_more"); }
   const g = groupOf(d);
   const wrap = $("#sheetOpts");
   wrap.innerHTML = "";
@@ -2551,9 +2617,28 @@ function renderSheet() {
     });
     wrap.appendChild(box);
   };
-  g.singles.forEach((s) => group(s.label[lang] || s.label["zh-TW"], t("req_tag"), true, s.options, "radio", (o) => sheetSel.singles[s.key] === o.id, (o) => { sheetSel.singles[s.key] = o.id; }, `s_${s.key}`));
+  g.singles.forEach((s) => {
+    group(s.label[lang] || s.label["zh-TW"], t("req_tag"), true, s.options, "radio", (o) => sheetSel.singles[s.key] === o.id, (o) => { sheetSel.singles[s.key] = o.id; }, `s_${s.key}`);
+    if (s.key === "spice") { const n = document.createElement("p"); n.className = "opt-note"; n.textContent = t("spice_hint"); wrap.lastElementChild.appendChild(n); }
+  });
   if (g.multis.length) group(t("cust_free_label"), t("opt_tag"), false, g.multis, "checkbox", (o) => sheetSel.multis.includes(o.id), (o, on) => { sheetSel.multis = on ? [...sheetSel.multis, o.id] : sheetSel.multis.filter((x) => x !== o.id); });
-  if (g.addons.length) group(t("cust_addon_label"), t("opt_tag"), false, g.addons, "checkbox", (o) => sheetSel.addons.includes(o.id), (o, on) => { sheetSel.addons = on ? [...sheetSel.addons, o.id] : sheetSel.addons.filter((x) => x !== o.id); });
+  const plain = g.addons.filter((o) => !o.multi), multi = g.addons.filter((o) => o.multi);
+  if (plain.length) group(t("cust_addon_label"), t("opt_tag"), false, plain, "checkbox", (o) => sheetSel.addons.includes(o.id), (o, on) => { sheetSel.addons = on ? [...sheetSel.addons, o.id] : sheetSel.addons.filter((x) => x !== o.id); });
+  multi.forEach((o) => {
+    const box = document.createElement("div");
+    box.className = "opt-group";
+    box.innerHTML = `<div class="opt-head"><span class="opt-label">${esc(t("cust_addon_label"))}</span><span class="opt-req free">${esc(t("opt_tag"))}</span></div><div class="opt-step"><span class="lbl">${esc(t("fish_step"))}<em>+$${o.price}</em></span><div class="mini-step"><button type="button" data-a="dec" aria-label="-">${svg("i-minus")}</button><span></span><button type="button" data-a="inc" aria-label="+">${svg("i-plus")}</button></div></div>`;
+    const sync = () => {
+      const n = sheetSel.addons.filter((id) => id === o.id).length;
+      $(".mini-step span", box).textContent = n;
+      $('[data-a="dec"]', box).disabled = n <= 0;
+      $('[data-a="inc"]', box).disabled = n >= (o.max || 10);
+    };
+    $('[data-a="dec"]', box).addEventListener("click", () => { const i = sheetSel.addons.lastIndexOf(o.id); if (i >= 0) sheetSel.addons.splice(i, 1); sync(); updateSheetPrice(); });
+    $('[data-a="inc"]', box).addEventListener("click", () => { if (sheetSel.addons.filter((id) => id === o.id).length < (o.max || 10)) sheetSel.addons.push(o.id); sync(); updateSheetPrice(); });
+    sync();
+    wrap.appendChild(box);
+  });
   updateSheetPrice();
 }
 
@@ -2647,6 +2732,9 @@ function renderCart(pop) {
   $("#mTotal").textContent = money(total);
   $("#mCart").classList.toggle("empty", n === 0);
   $("#cartTotal").textContent = money(total);
+  const fish = fishTotal();
+  $("#fishTotal").hidden = !fish;
+  if (fish) $("#fishTotal span").textContent = t("fish_total").replace("{n}", fish);
   updateCardCartBadges();
 
   const list = $("#cartList");
@@ -2672,6 +2760,7 @@ function renderCart(pop) {
       <div class="item-info" role="button" tabindex="0">
         <h4>${esc(nameOf(d))}${v ? ` · ${esc(v)}` : ""}</h4>
         ${metaStr ? `<div class="meta">${esc(metaStr)}</div>` : ""}
+        ${fishPer(d, c.sel) ? `<div class="fish-line">${svg("i-drop")}${esc(t("fish_cart").replace("{n}", fishPer(d, c.sel) * c.qty))}</div>` : ""}
         ${hasOptions(d) ? `<span class="edit-hint">${esc(t("edit_item"))}</span>` : ""}
       </div>
       <div class="right">
@@ -2796,8 +2885,10 @@ function orderText(id) {
     L.push(`${i + 1}. ${itemName(d, c.sel)} / ${d.vi} x ${c.qty} ($${sub})`);
     if (opts.length) L.push(`   口味 / Khẩu vị：${opts.join("、")}`);
     if (lab.adds.length) L.push(`   加料 / Thêm：${lab.adds.join("、")}`);
+    if (fishPer(d, c.sel)) L.push(`   魚露 / Nước mắm：共 ${fishPer(d, c.sel) * c.qty} 碟 / ${fishPer(d, c.sel) * c.qty} chén`);
   });
   L.push("─────────────────", `合計 / Tổng cộng：NT$ ${total}`);
+  if (fishTotal()) L.push(`魚露合計 / Tổng nước mắm：${fishTotal()} 碟 / chén`);
   const note = $("#fNote").value.trim();
   if (note) L.push(`備註 / Ghi chú：${note}`);
   L.push(`自取地點 / Địa chỉ：${SHOP.address}（${SHOP.hours}）`);
