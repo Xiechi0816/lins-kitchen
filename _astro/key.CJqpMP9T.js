@@ -1,0 +1,1 @@
+import{q as s,l as t,m as i}from"./render.CAljxCs-.js";import{B as m}from"./motion.uElvsSOR.js";const c=Symbol("NaN");function h(r,e,n){t&&i();var o=new m(r);s(()=>{var a=e();a!==a&&(a=c),o.ensure(a,n)})}export{h as k};

@@ -1,0 +1,1 @@
+import{O as d,c,X as n,Z as u,_ as p}from"./render.CAljxCs-.js";function _(s,o,r){d(()=>{var a=c(()=>o(s,r?.())||{});if(r&&a?.update){var t=!1,f={};n(()=>{var e=r();u(e),t&&p(f,e)&&(f=e,a.update(e))}),t=!0}if(a?.destroy)return()=>a.destroy()})}export{_ as a};
