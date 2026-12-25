@@ -1,0 +1,1 @@
+import{w as s,q as t,v as i}from"./render.CiRSEm2E.js";import{B as c}from"./state.svelte.DojFipMa.js";const f=Symbol("NaN");function h(r,e,n){t&&i();var o=new c(r);s(()=>{var a=e();a!==a&&(a=f),o.ensure(a,n)})}export{h as k};
